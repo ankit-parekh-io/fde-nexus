@@ -1,0 +1,299 @@
+/* Field Workspace: presentation-only layer over the existing field guide.
+   Keep the Field Notebook hero, routes, content, state and actions intact. */
+
+/* Shared interior page mastheads: editorial, rather than floating card headers. */
+#app .page-head {
+  align-items: start;
+  gap: 24px;
+  margin-block: 24px 32px;
+  padding: clamp(22px, 4vw, 46px) clamp(16px, 3vw, 38px);
+  border-block: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  background: linear-gradient(105deg, var(--accent-soft), transparent 65%), var(--surface);
+  border-radius: 0 12px 12px 0;
+}
+#app .page-head h1 {
+  max-width: 24ch;
+  font-size: clamp(32px, 4.5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+#app .page-head .lead { max-width: 76ch; }
+#app .page-head > .btn { align-self: center; }
+#app .page-head .eyebrow .dot { border-radius: 2px; box-shadow: none; }
+#app .crumbs { padding-block-start: 18px; }
+#app .crumbs + .page-head { margin-block-start: 8px; }
+
+/* Onboarding: progress ribbon and selectable track records. */
+#app .onboard { max-width: 1080px; padding-block-start: 32px; }
+#app .onboard .stepper {
+  padding: 12px;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-block-end: 36px;
+}
+#app .onboard .stepper-step { padding: 10px 12px; border-radius: 6px; min-width: 0; }
+#app .onboard .stepper-step.active { background: var(--accent-soft); }
+#app .onboard .stepper-step.done { background: var(--surface-2); }
+#app .onboard .stepper-label { overflow-wrap: anywhere; }
+#app .onboard .stepper-bar { height: 3px; }
+#app .onboard .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#app .onboard .track-card {
+  min-height: 0;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 6px;
+  border-inline-start: 3px solid var(--border-strong);
+  box-shadow: none;
+  transform: none;
+}
+#app .onboard .track-card[aria-checked="true"] {
+  border-inline-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+#app .onboard .track-check { border-radius: 5px; }
+#app .onboard .onboard-actions { background: var(--surface); padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Journey: dashboard strip above the learning ledger, not the original rail + cards. */
+#app .journey { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+#app .journey .mission-panel {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  align-items: stretch;
+}
+#app .mission-panel > .panel { min-width: 0; border: 0; border-radius: 0; background: transparent; padding: clamp(12px, 1.5vw, 20px); }
+#app .mission-panel > .panel + .panel { border-inline-start: 1px solid var(--border); }
+#app .mission-panel .progress-hero { flex-wrap: wrap; gap: 10px; }
+#app .mission-panel .activity { gap: 3px; }
+#app .mission-panel .next-up { background: var(--accent-soft); }
+#app .route-head { border-block-end: 1px solid var(--border); padding-block-end: 20px; }
+#app .route-head h1 { max-width: none; font-size: clamp(28px, 4vw, 44px); }
+#app .station { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; padding-block-end: 10px; }
+#app .station-rail::after { top: 38px; bottom: -10px; width: 1px; }
+#app .station-node { width: 42px; height: 38px; border-radius: 4px; margin-block-start: 3px; }
+#app .station.current .station-node { box-shadow: none; }
+#app .station.current .station-node::after { display: none; }
+#app .station-card { border-radius: 5px; border-inline-start: 3px solid var(--border); }
+#app .station.current .station-card { border-inline-start-color: var(--accent); }
+#app .station.done .station-card { border-inline-start-color: var(--accent-line); }
+#app .station-head { padding: 16px 20px; }
+#app .station-head h2 { font-size: clamp(18px, 2vw, 23px); }
+#app .station-body { background: var(--bg); }
+#app .task-list { gap: 0; border-block-start: 1px solid var(--border); }
+#app .task-list .task { border: 0; border-block-end: 1px solid var(--border); border-radius: 0; background: transparent; }
+#app .task-list .task:hover { background: var(--surface-2); }
+#app .task-box { border-radius: 3px; }
+
+/* Orientation: chapter index and paper-like reading surface. */
+#app .reader { grid-template-columns: minmax(210px, 260px) minmax(0, 1fr); gap: clamp(16px, 3vw, 44px); }
+#app .reader-nav {
+  border-block-start: 3px solid var(--accent);
+  padding: 14px 8px;
+  background: var(--surface);
+  border-radius: 0 0 8px 8px;
+}
+#app .reader-nav .panel-title { padding-inline: 10px; }
+#app .reader-nav ol { gap: 0; }
+#app .reader-nav li + li { border-block-start: 1px solid var(--border); }
+#app .reader-nav a { border-radius: 0; padding-block: 11px; }
+#app .reader-nav a[aria-current="page"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+#app .article {
+  min-width: 0;
+  max-width: 860px;
+  padding: clamp(18px, 4vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+#app .article h1 { font-size: clamp(30px, 4vw, 46px); }
+#app .article > .lead { padding-block-end: 24px; border-block-end: 1px solid var(--border); }
+#app .article .callout { border-radius: 0 6px 6px 0; border-inline-start-width: 4px; }
+#app .article .table-wrap { max-width: 100%; overflow-x: auto; }
+
+/* Labs directory: compact horizontal tool entries with separate action column. */
+#app .container > .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#app .container > .lab-grid > .lab-tile {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-content: start;
+  grid-column: auto;
+  min-height: 0;
+  padding: 22px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+#app .container > .lab-grid > .lab-tile > .cap-icon { grid-row: 1 / 3; border-radius: 6px; }
+#app .container > .lab-grid > .lab-tile > h2 { grid-column: 2; font-size: 22px; }
+#app .container > .lab-grid > .lab-tile > p { grid-column: 2; }
+#app .container > .lab-grid > .lab-tile > .lab-tile-foot { grid-column: 1 / -1; }
+
+/* Catalogs: full-width records with metadata, description and action areas. */
+#app :is(.case-list, .sim-grid, .company-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-block-start: 1px solid var(--border);
+}
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link {
+  display: grid;
+  grid-template-columns: minmax(150px, .7fr) minmax(0, 1.3fr) minmax(135px, .55fr);
+  align-items: start;
+  gap: 10px 24px;
+  min-height: 0;
+  padding: 22px 16px;
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link:is(:hover, :focus-visible) { background: var(--surface); }
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link > :is(.chip-row, .spread) { grid-column: 1; grid-row: 1 / 3; }
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link > h3 { grid-column: 2; font-size: 21px; }
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link > p {
+  grid-column: 2;
+  display: block;
+  overflow: visible;
+}
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link > :is(.lab-tile-foot, .sim-card-foot) {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 0;
+  padding: 0 0 0 14px;
+  margin: 0;
+  border-inline-start: 1px solid var(--border);
+}
+#app :is(.case-list, .sim-grid, .company-grid) > .card-link > .station-mini-bar { grid-column: 2; height: 5px; }
+#app :is(.case-list, .sim-grid, .company-grid) .go { margin: 0; }
+#app .company-card .spread { flex-wrap: wrap; justify-content: flex-start; }
+#app .company-logo { border-radius: 4px; }
+
+/* Assessment: exam sheet with an unmistakable answer matrix. */
+#app .quiz {
+  max-width: 880px;
+  padding: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--border);
+  border-block-start: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+}
+#app .quiz .quiz-progress { height: 7px; border-radius: 2px; }
+#app .quiz .options { gap: 0; border-block-start: 1px solid var(--border); }
+#app .quiz .option { border: 0; border-block-end: 1px solid var(--border); border-radius: 0; background: transparent; }
+#app .quiz .option:hover { background: var(--surface-2); }
+#app .quiz .option[aria-checked="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+#app :is(.quiz, .console) .option-key { border-radius: 3px; }
+#app .results { gap: 12px; }
+#app .results .panel { border-radius: 5px; border-block-start: 3px solid var(--border-strong); }
+
+/* Simulator: operational console with a dedicated telemetry zone. */
+#app .console { grid-template-columns: minmax(0, 1fr) minmax(250px, .4fr); gap: 12px; }
+#app .console .console-main { border-radius: 5px; border-block-start: 4px solid var(--accent); }
+#app .console .console-bar { padding: 16px 20px; background: var(--bg); }
+#app .console .console-body { padding: clamp(16px, 3vw, 34px); }
+#app .console > aside .panel { border-radius: 5px; border-inline-start: 3px solid var(--blue); }
+#app .console .choice { border-radius: 4px; }
+#app .console .meter { height: 9px; border-radius: 2px; }
+#app .console .stage-pip { border-radius: 2px; }
+
+/* Architecture case files, projects and company interview dossiers. */
+#app .case-phase { border-radius: 4px; border-inline-start: 3px solid var(--blue); padding: clamp(16px, 3vw, 32px); }
+#app .case-phase h3 { font-size: 24px; }
+#app .entity { border-radius: 3px; border-block-start: 3px solid var(--blue); }
+#app .pb-head .company-logo { height: 56px; }
+#app .pb-grid { gap: 14px; }
+#app .pb-grid .panel { border-radius: 5px; border-block-start: 3px solid var(--border-strong); }
+#app .pb-grid .loop-step { padding-block: 16px; border-block-end: 1px solid var(--border); }
+#app .pb-grid .loop-step:last-child { border-block-end: 0; }
+#app .pb-grid .step-n { border-radius: 3px; }
+#app .sample-q { background: var(--bg); padding: 14px; border-radius: 4px; }
+
+/* Searchable question bank: indexed accordion records, not rounded tiles. */
+#app .toolbar { padding: 16px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); }
+#app .toolbar .search { max-width: none; }
+#app .filters .filter { border-radius: 4px; min-height: 40px; }
+#app .filters .filter[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+#app .q-list { gap: 0; border-block-start: 1px solid var(--border); }
+#app .q-card { border: 0; border-block-end: 1px solid var(--border); border-radius: 0; background: transparent; }
+#app .q-card summary { padding: 20px 16px; }
+#app .q-card summary:hover, #app .q-card[open] { background: var(--surface); }
+#app .q-card[open] { box-shadow: inset 3px 0 0 var(--accent); }
+#app .q-card .q-prompt { border-radius: 4px; border-inline-start: 3px solid var(--blue); }
+#app .q-section { border-block-start: 1px solid var(--border); padding-block-start: 14px; }
+
+/* Resource library: searchable document catalogue. */
+#app .lib-stat { border-radius: 4px; border-inline-start: 3px solid var(--accent); }
+#app .lib-group { margin-block-start: 32px; }
+#app .lib-group-title { border-block-end: 2px solid var(--border-strong); padding-block-end: 10px; }
+#app .lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+#app .lib-grid .lib-card {
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 8px;
+  min-height: 0;
+}
+#app .lib-grid .lib-card:hover { background: var(--surface); }
+#app .lib-grid .lib-card.is-read { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
+#app .lib-grid .lib-card h3 { font-size: 20px; }
+#app .lib-grid .lib-card .lab-tile-foot { margin-block-start: auto; border: 0; }
+
+/* Decomposition and STAR: worksheet surfaces, visible writing areas. */
+#app .drill { gap: 16px; }
+#app .drill-phase, #app .story { border-radius: 5px; border-block-start: 3px solid var(--accent-line); }
+#app .drill-phase .step-n, #app .story .step-n { border-radius: 3px; }
+#app .notes { background: var(--bg); border-radius: 4px; line-height: 1.65; }
+#app .drill-side .panel { border-radius: 5px; border-inline-start: 3px solid var(--accent); }
+#app .drill-clock { font-variant-numeric: tabular-nums; }
+#app .story .star-grid { gap: 1px; background: var(--border); border: 1px solid var(--border); }
+#app .story .star-field { background: var(--surface); padding: 14px; min-width: 0; }
+#app .story .star-label { color: var(--accent); }
+
+@media (max-width: 1000px) {
+  #app .journey .mission-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app .mission-panel > .panel:nth-child(3) { border-inline-start: 0; }
+  #app .mission-panel > .panel:nth-child(n+3) { border-block-start: 1px solid var(--border); }
+  #app :is(.case-list, .sim-grid, .company-grid) > .card-link { grid-template-columns: minmax(120px, .6fr) minmax(0, 1fr) minmax(100px, .45fr); gap: 10px 14px; }
+}
+@media (max-width: 760px) {
+  #app .page-head { margin-block: 14px 22px; }
+  #app .onboard .track-grid, #app .container > .lab-grid, #app .lib-grid, #app .results, #app .console, #app .reader { grid-template-columns: minmax(0, 1fr); }
+  #app .reader-nav { position: static; }
+  #app .reader-nav ol { max-height: 240px; overflow: auto; }
+  #app .reader { gap: 16px; }
+  #app .onboard .stepper-step { padding: 6px; }
+  #app :is(.case-list, .sim-grid, .company-grid) > .card-link { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 8px; }
+  #app :is(.case-list, .sim-grid, .company-grid) > .card-link > :is(.chip-row, .spread, h3, p, .station-mini-bar, .lab-tile-foot, .sim-card-foot) { grid-column: 1; grid-row: auto; }
+  #app :is(.case-list, .sim-grid, .company-grid) > .card-link > :is(.lab-tile-foot, .sim-card-foot) { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 0 0; border-inline-start: 0; border-block-start: 1px solid var(--border); }
+  #app .station { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+  #app .station-node { width: 32px; height: 32px; }
+  #app .station-rail::after { top: 32px; }
+  #app .station-head { padding: 12px; }
+  #app .station-head-right { gap: 6px; }
+  #app .station-body { padding-inline: 12px; }
+}
+@media (max-width: 480px) {
+  #app .journey .mission-panel { grid-template-columns: minmax(0, 1fr); }
+  #app .mission-panel > .panel + .panel { border-inline-start: 0; border-block-start: 1px solid var(--border); }
+  #app .onboard .stepper-label { font-size: 10px; }
+  #app .container > .lab-grid > .lab-tile { padding: 16px; grid-template-columns: 40px minmax(0, 1fr); gap: 8px 12px; }
+  #app .container > .lab-grid > .lab-tile > .cap-icon { width: 40px; height: 40px; }
+  #app .story .star-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app :is(.case-list, .sim-grid, .company-grid) .card-link,
+  #app .onboard .track-card { transition: none; }
+}

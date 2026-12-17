@@ -1,0 +1,496 @@
+/* Opportunity Radar: scoped to the careers experience and existing theme tokens. */
+.op-home-link {
+  margin-top: 10px;
+}
+
+.op-radar-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(20px, 5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.op-radar-copy h1 {
+  margin-block: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.op-radar-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 24px;
+}
+
+.op-radar-metrics > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.op-radar-metrics strong {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+.op-radar-metrics span,
+.op-radar-note {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.op-radar-display {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  text-align: center;
+}
+
+.op-radar-display-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--accent-strong);
+  font: 0.7rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.op-radar-art {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 72%);
+}
+
+.op-radar-ring {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+}
+
+.op-radar-ring-middle { inset: 25%; }
+.op-radar-ring-inner { inset: 38%; }
+
+.op-radar-cross {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 49.8%, var(--accent-line) 50%, transparent 50.2%), linear-gradient(0deg, transparent 49.8%, var(--accent-line) 50%, transparent 50.2%);
+}
+
+.op-radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 295deg, var(--accent-soft) 360deg);
+  animation: op-radar-rotate 4s linear 1;
+}
+
+@keyframes op-radar-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.op-radar-signal,
+.op-radar-core {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  transform: translate(-50%, -50%);
+}
+
+.op-radar-signal-one { top: 28%; left: 36%; }
+.op-radar-signal-two { top: 43%; left: 76%; }
+.op-radar-signal-three { top: 75%; left: 58%; }
+.op-radar-core { top: 50%; left: 50%; }
+
+.op-radar-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.op-radar-footer > div,
+.op-job {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.op-radar-footer p,
+.op-job p {
+  color: var(--text-muted);
+  margin-block: 8px 16px;
+}
+
+/* The native dialog owns the viewport; only its middle section scrolls. */
+.op-radar-dialog {
+  width: min(680px, calc(100% - 24px));
+  height: min(740px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.op-radar-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.op-radar-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(3px);
+}
+
+.op-dialog-head,
+.op-dialog-foot {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 16px clamp(14px, 4vw, 28px);
+  background: var(--surface);
+}
+
+.op-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.op-dialog-heading {
+  min-width: 0;
+}
+
+.op-dialog-heading h2 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.op-dialog-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-strong);
+  font: 600 0.75rem var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.op-dialog-radar-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.op-dialog-head #op-radar-close {
+  flex: 0 0 auto;
+  min-height: 40px;
+}
+
+.op-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px clamp(14px, 4vw, 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.op-dialog-intro {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+}
+
+.op-dialog-body #op-radar-status {
+  margin-block: 16px 12px;
+}
+
+.op-dialog-foot {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.op-dialog-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+}
+
+.op-dialog-info-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+}
+
+.op-dialog-info strong {
+  color: var(--blue);
+  font-size: 0.875rem;
+}
+
+.op-dialog-info p {
+  margin: 3px 0 0;
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.op-dialog-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.op-dialog-support-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.op-dialog-support-copy strong {
+  font-size: 0.875rem;
+}
+
+.op-dialog-support-copy span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.op-dialog-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.op-dialog-support-actions .btn {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.op-dialog-support-actions svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.op-dialog-support-actions .op-dialog-star {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+@media (width <= 480px) {
+  .op-radar-dialog {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .op-dialog-head,
+  .op-dialog-foot {
+    padding-block: 12px;
+  }
+
+  .op-dialog-body {
+    padding-block: 16px;
+  }
+
+  .op-dialog-support-actions {
+    width: 100%;
+  }
+
+  .op-dialog-support-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+
+/* On extremely short viewports, preserve access to all content rather than
+   forcing a zero-height scrolling region (e.g. landscape with a keyboard). */
+@media (height <= 360px) {
+  .op-radar-dialog[open] {
+    display: block;
+    overflow: auto;
+  }
+
+  .op-dialog-body {
+    overflow: visible;
+  }
+}
+
+.op-radar-filters,
+.op-radar-results {
+  display: grid;
+  gap: 10px;
+}
+
+.op-radar-filters select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.op-radar-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block: 4px;
+}
+
+.op-job h3 {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.op-radar-dialog #op-radar-next {
+  margin-top: 12px;
+}
+
+.op-radar-dialog [hidden] { display: none; }
+
+.op-radar-page :focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.op-dialog-body:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (width <= 760px) {
+  .header .top-nav .nav-link {
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: 1px;
+    font-size: clamp(8px, 2.1vw, 12px);
+  }
+
+  .header .top-nav .nav-link span { white-space: normal; text-align: center; }
+
+  .op-radar-shell,
+  .op-radar-footer { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-radar-sweep { animation: none; }
+}
+
+/* Referral desk shares the Radar dialog and theme tokens. */
+.op-referral-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.op-referral-actions [hidden] { display: none; }
+
+.op-referral-dialog {
+  width: min(520px, calc(100% - 24px));
+  height: auto;
+}
+
+.op-referral-dialog .op-dialog-body { flex: 0 1 auto; }
+
+#op-referral-support,
+#op-referral-form {
+  display: grid;
+  gap: 14px;
+}
+
+#op-referral-support[hidden],
+#op-referral-form[hidden] { display: none; }
+
+#op-referral-email {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.op-referral-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.op-referral-success {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.op-referral-success p { margin-block: 12px; }
+
+.op-referral-thumb {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font-size: 3rem;
+  animation: op-referral-pop 600ms ease-out both;
+}
+
+@keyframes op-referral-pop {
+  0% { transform: scale(0.55) rotate(-15deg); }
+  65% { transform: scale(1.12) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-referral-thumb { animation: none; }
+}

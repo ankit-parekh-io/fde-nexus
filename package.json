@@ -1,0 +1,67 @@
+{
+  "name": "fde-from-scratch",
+  "version": "1.0.0",
+  "description": "A from-scratch, open-source field guide to becoming a Forward Deployed Engineer: orientation, experience-tailored learning tracks, hands-on labs, a vetted resource library and company interview playbooks.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html && npm run lint:md",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"styles/**/*.css\"",
+    "lint:html": "html-validate index.html",
+    "lint:md": "markdownlint-cli2",
+    "lint:fix": "eslint . --fix && stylelint \"styles/**/*.css\" --fix && markdownlint-cli2 --fix",
+    "validate": "node scripts/validate.mjs",
+    "test": "npm run validate && npm run test:unit",
+    "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include=\"server.js\" --test-coverage-exclude=\"src/main.js\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \"tests/unit/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:all": "npm run lint && npm test && npm run test:e2e",
+    "check:links": "node scripts/check-links.mjs",
+    "jobs:refresh": "node scripts/refresh-opportunities.mjs",
+    "jobs:sync": "node scripts/sync-opportunities.mjs",
+    "jobs:schedule": "node scripts/schedule-opportunities.mjs"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "html-validate": "^11.17.0",
+    "markdownlint-cli2": "^0.24.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
+  },
+  "overrides": {
+    "re2js": "^2.9.1",
+    "katex": "^0.19.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnkitParekh007/fde-nexus.git"
+  },
+  "homepage": "https://ankitparekh007.github.io/fde-nexus/",
+  "bugs": {
+    "url": "https://github.com/AnkitParekh007/fde-nexus/issues"
+  },
+  "keywords": [
+    "forward-deployed-engineer",
+    "fde",
+    "learning-path",
+    "career",
+    "interview-prep",
+    "system-design",
+    "decomposition",
+    "applied-ai",
+    "field-engineering",
+    "solutions-architect"
+  ],
+  "author": "Ankit Parekh (https://github.com/AnkitParekh007)",
+  "license": "MIT"
+}

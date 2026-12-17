@@ -1,0 +1,47 @@
+name: Refresh FDE Opportunities
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview, publish, or redeploy an already committed catalog
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - publish
+          - redeploy
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fde-opportunity-catalog-publication
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'AnkitParekh007/fde-nexus' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Check out reviewed main revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 26
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Run focused discovery and publication tests
+        run: node --test tests/unit/discovery-engine.test.js tests/unit/opportunity-v3.test.js tests/unit/manual-opportunity-refresh.test.js
+      - name: Refresh or recover catalog
+        env:
+          FDE_REFRESH_MODE: ${{ inputs.mode }}
+          FDE_CATALOG_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/run-manual-opportunity-refresh.mjs

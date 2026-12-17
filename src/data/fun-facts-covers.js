@@ -1,0 +1,27 @@
+// Cinematic editorial artwork: one local WebP per episode. FF-001 retains its original chef comic.
+export const cinematicCovers = Object.freeze({
+  'FF-002': 'ff-002.webp',
+  'FF-003': 'ff-003.webp',
+  'FF-004': 'ff-004.webp',
+  'FF-005': 'ff-005.webp',
+  'FF-006': 'ff-006.webp',
+  'FF-007': 'ff-007.webp',
+  'FF-008': 'ff-008.webp',
+  'FF-009': 'ff-009.webp',
+  'FF-010': 'ff-010.webp',
+  'FF-011': 'ff-011.webp',
+  'FF-012': 'ff-012.webp',
+  'FF-013': 'ff-013.webp',
+  'FF-014': 'ff-014.webp',
+  'FF-015': 'ff-015.webp',
+  'FF-016': 'ff-016.webp',
+  'FF-017': 'ff-017.webp',
+  'FF-018': 'ff-018.webp',
+  'FF-019': 'ff-019.webp',
+  'FF-020': 'ff-020.webp',
+  'FF-021': 'ff-021.webp',
+  'FF-022': 'ff-022.webp',
+  'FF-023': 'ff-023.webp',
+  'FF-024': 'ff-024.webp',
+  'FF-025': 'ff-025.webp'
+});
