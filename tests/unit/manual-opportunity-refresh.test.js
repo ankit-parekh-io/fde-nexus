@@ -19,9 +19,9 @@ function fixture(mode, overrides = {}) {
     refresh: async snapshot => { assert.equal(snapshot, previous); calls.push('refresh'); return candidate; },
     publish: async (snapshot, options) => { assert.equal(snapshot, candidate); assert.equal(options.sha, sha); calls.push('publish'); return commit; },
     pages: async (path, _token, options) => {
-      calls.push(path ? 'build' : 'settings');
-      if (path) assert.equal(options.method, 'POST');
-      return { build_type: 'legacy', source: { branch: 'main', path: '/' } };
+      calls.push(path === '/pages' ? 'settings' : 'build');
+      if (path !== '/pages') assert.equal(options.method, 'POST');
+      return { build_type: 'workflow' };
     },
     verify: async (snapshot, options) => { calls.push(snapshot === previous && options?.attempts === 1 ? 'preflight' : 'verify'); },
     report: () => {},
@@ -53,7 +53,7 @@ test('redeploy never collects jobs or changes the catalog', async () => {
 });
 
 test('wrong Pages source and unpublished prior snapshot block writes', async () => {
-  assert.throws(() => assertPagesSource({ build_type: 'workflow' }), /Expected existing Pages/);
+  assert.throws(() => assertPagesSource({ build_type: 'legacy' }), /Expected existing Pages/);
   const { calls, args } = fixture('publish', { verify: async () => { throw new Error('stale public catalog'); } });
   await assert.rejects(manualRefresh(args), /stale public catalog/);
   assert.ok(!calls.includes('publish'));
@@ -66,7 +66,7 @@ test('publication or build failure is not silently retried', async () => {
   const b = fixture('publish');
   const original = b.args.pages;
   b.args.pages = async (...args) => {
-    if (args[0] === '/builds') throw new Error('build denied');
+    if (args[0] === '/actions/workflows/pages.yml/dispatches') throw new Error('build denied');
     return original(...args);
   };
   await assert.rejects(manualRefresh(b.args), /build denied/);
@@ -77,7 +77,7 @@ test('publication or build failure is not silently retried', async () => {
 test('public verification compares the full snapshot and never sends token', async () => {
   let count = 0;
   const fetcher = async (url, options) => {
-    assert.match(String(url), /^https:\/\/ankitparekh007\.github\.io\/fde-nexus\/src\/data\/opportunities\.json\?/);
+    assert.match(String(url), /^https:\/\/ankit-parekh-io\.github\.io\/fde-nexus\/src\/data\/opportunities\.json\?/);
     assert.equal(options.credentials, 'omit');
     assert.equal(options.headers.Authorization, undefined);
     count++;
@@ -90,11 +90,12 @@ test('public verification compares the full snapshot and never sends token', asy
 
 test('Pages API request is scoped to repository and does not retry denied builds', async () => {
   let attempts = 0;
-  await assert.rejects(pagesRequest('/builds', 'fixture', { method: 'POST', fetcher: async (url, options) => {
+  await assert.rejects(pagesRequest('/actions/workflows/pages.yml/dispatches', 'fixture', { method: 'POST', fetcher: async (url, options) => {
     attempts++;
-    assert.equal(url, 'https://api.github.com/repos/AnkitParekh007/fde-nexus/pages/builds');
+    assert.equal(url, 'https://api.github.com/repos/ankit-parekh-io/fde-nexus/actions/workflows/pages.yml/dispatches');
     assert.equal(options.method, 'POST');
     assert.equal(options.redirect, 'error');
+    assert.deepEqual(JSON.parse(options.body), { ref: 'main' });
     return { ok: false, status: 403 };
   } }), /403/);
   assert.equal(attempts, 1);

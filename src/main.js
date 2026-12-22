@@ -17,27 +17,27 @@ import { LESSON_DIAGRAMS, renderDeploymentPipelineSvg, renderJourneyTransitSvg, 
 /* ==========================================================================
    0. EXTERNAL LINKS
    ========================================================================== */
-const REPO = 'https://github.com/AnkitParekh007/fde-nexus';
+const REPO = 'https://github.com/ankit-parekh-io/fde-nexus';
 
 const RELATED_PROJECTS = [
   {
     name: 'Contributor Ops',
-    repo: 'AnkitParekh007/contributor-ops',
-    url: 'https://github.com/AnkitParekh007/contributor-ops',
+    repo: 'ankit-parekh-io/contributor-ops',
+    url: 'https://github.com/ankit-parekh-io/contributor-ops',
     icon: 'infinity', tone: 'blue',
     text: 'Find open-source issues, prepare pull requests, and turn contributions into portfolio evidence.'
   },
   {
     name: 'Angular AI Copilot Starter',
-    repo: 'AnkitParekh007/angular-ai-copilot-starter',
-    url: 'https://github.com/AnkitParekh007/angular-ai-copilot-starter',
+    repo: 'ankit-parekh-io/angular-ai-copilot-starter',
+    url: 'https://github.com/ankit-parekh-io/angular-ai-copilot-starter',
     icon: 'zap', tone: 'violet',
     text: 'Explore streaming chat, RAG source cards, tool calls, action approvals, and mock MCP tools.'
   },
   {
     name: 'ngx-copilot-platform',
-    repo: 'AnkitParekh007/ngx-copilot-platform',
-    url: 'https://github.com/AnkitParekh007/ngx-copilot-platform',
+    repo: 'ankit-parekh-io/ngx-copilot-platform',
+    url: 'https://github.com/ankit-parekh-io/ngx-copilot-platform',
     icon: 'layers', tone: 'amber',
     text: 'Explore an Angular copilot SDK, a Next.js RAG backend, and Supabase vector search.'
   }

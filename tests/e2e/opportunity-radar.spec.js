@@ -58,8 +58,8 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 720 
     await expect(star).toBeInViewport();
     await expect(fork).toBeInViewport();
     await expect(dialog.getByRole('note', { name: 'Important information' })).toContainText('not referrals');
-    await expect(star).toHaveAttribute('href', 'https://github.com/AnkitParekh007/fde-nexus');
-    await expect(fork).toHaveAttribute('href', 'https://github.com/AnkitParekh007/fde-nexus/fork');
+    await expect(star).toHaveAttribute('href', 'https://github.com/ankit-parekh-io/fde-nexus');
+    await expect(fork).toHaveAttribute('href', 'https://github.com/ankit-parekh-io/fde-nexus/fork');
     await dialog.getByRole('button', { name: 'Discover opportunities' }).click();
     await expect(dialog.getByRole('link', { name: /View employer posting/ })).toHaveCount(2);
     await body.evaluate((el) => { el.scrollTop = 0; });

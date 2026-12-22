@@ -209,7 +209,7 @@ The "Communicate" block is not optional. Writing a weekly status note for an ima
 
 ## 11. Using the Web App with These Guides
 
-The [web app](https://ankitparekh007.github.io/forward-deployed-engerring-learning/) is where you track and drill; the `docs/guides/` manuals are where you read in depth.
+The [web app](https://ankit-parekh-io.github.io/fde-nexus/) is where you track and drill; the `docs/guides/` manuals are where you read in depth.
 
 | Web app section | Use it for | Pair it with |
 | --- | --- | --- |

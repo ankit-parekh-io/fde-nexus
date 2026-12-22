@@ -68,8 +68,8 @@ test('discovery dialog places optional support and information outside the scrol
   assert.match(footerHtml, /not referrals/);
   assert.match(footerHtml, /No sign-up or GitHub action is required/);
   assert.match(footerHtml, /Optional/);
-  assert.match(footerHtml, /href="https:\/\/github\.com\/AnkitParekh007\/fde-nexus" target="_blank" rel="noopener noreferrer"/);
-  assert.match(footerHtml, /href="https:\/\/github\.com\/AnkitParekh007\/fde-nexus\/fork" target="_blank" rel="noopener noreferrer"/);
+  assert.match(footerHtml, /href="https:\/\/github\.com\/ankit-parekh-io\/fde-nexus" target="_blank" rel="noopener noreferrer"/);
+  assert.match(footerHtml, /href="https:\/\/github\.com\/ankit-parekh-io\/fde-nexus\/fork" target="_blank" rel="noopener noreferrer"/);
 });
 
 test('failed source postings expire individually even when another source refreshes', () => {

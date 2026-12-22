@@ -22,12 +22,13 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.repository == 'AnkitParekh007/fde-nexus' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ankit-parekh-io/fde-nexus' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write
-      pages: write
+      pages: read
+      actions: write
     steps:
       - name: Check out reviewed main revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6

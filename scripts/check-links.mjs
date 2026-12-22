@@ -15,9 +15,9 @@ const docLinks = docs.flatMap((file) => {
     .map((url) => ({ id: file, url }));
 });
 // Badges and the live site are generated or self-referential, not learning content.
-const SKIP = /img\.shields\.io|\/actions\/workflows\/|ankitparekh007\.github\.io\/forward-deployed-engerring-learning/;
+const SKIP = /img\.shields\.io|\/actions\/workflows\/|ankit-parekh-io\.github\.io\/fde-nexus/;
 
-const UA = 'Mozilla/5.0 (compatible; fde-from-scratch-link-check; +https://github.com/AnkitParekh007/forward-deployed-engerring-learning)';
+const UA = 'Mozilla/5.0 (compatible; fde-from-scratch-link-check; +https://github.com/ankit-parekh-io/fde-nexus)';
 const TIMEOUT_MS = 15000;
 const CONCURRENCY = 6;
 

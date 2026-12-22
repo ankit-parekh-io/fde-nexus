@@ -81,7 +81,7 @@ test('publisher only writes canonical JSON on main with the read blob SHA', asyn
   const write = JSON.parse(calls[1].options.body);
   assert.equal(write.sha, sha);
   assert.equal(write.branch, 'main');
-  assert.equal(calls[1].url, 'https://api.github.com/repos/AnkitParekh007/fde-nexus/contents/src/data/opportunities.json');
+  assert.equal(calls[1].url, 'https://api.github.com/repos/ankit-parekh-io/fde-nexus/contents/src/data/opportunities.json');
   assert.deepEqual(JSON.parse(Buffer.from(write.content, 'base64').toString()), snapshot);
   let retries = 0;
   await assert.rejects(publishSnapshot(snapshot, { token: 'fixture-token', sha, now: now.getTime(), fetcher: async () => { retries++; return { ok: false, status: 409 }; } }), /409/);

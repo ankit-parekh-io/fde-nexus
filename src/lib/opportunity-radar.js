@@ -25,7 +25,7 @@ export function opportunityBatch(matches, offset = 0) {
   return matches.slice(offset, offset + 2);
 }
 
-const repo = 'https://github.com/AnkitParekh007/fde-nexus';
+const repo = 'https://github.com/ankit-parekh-io/fde-nexus';
 const radarArt = `<div class="op-radar-art" aria-hidden="true">
   <div class="op-radar-ring op-radar-ring-outer"></div>
   <div class="op-radar-ring op-radar-ring-middle"></div>

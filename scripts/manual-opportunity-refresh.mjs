@@ -4,21 +4,22 @@ import { refreshSnapshot } from './opportunity-pipeline.mjs';
 import { readPublished, publishSnapshot } from './opportunity-publisher.mjs';
 import { fetchSnapshot } from '../src/lib/opportunity-snapshot.js';
 
-const api = 'https://api.github.com/repos/AnkitParekh007/fde-nexus/pages';
-const publicUrl = 'https://ankitparekh007.github.io/fde-nexus/src/data/opportunities.json';
+const api = 'https://api.github.com/repos/ankit-parekh-io/fde-nexus';
+const publicUrl = 'https://ankit-parekh-io.github.io/fde-nexus/src/data/opportunities.json';
 
 export async function pagesRequest(path, token, { method = 'GET', fetcher = fetch } = {}) {
   const response = await fetcher(api + path, {
+    ...(method === 'POST' ? { body: JSON.stringify({ ref: 'main' }) } : {}),
     method, redirect: 'error', signal: AbortSignal.timeout(15000),
-    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
   });
   if (!response.ok) throw new Error('Pages ' + method + ' ' + path + ' HTTP ' + response.status);
-  return response.json();
+  return response.status === 204 ? null : response.json();
 }
 
 export function assertPagesSource(settings) {
-  if (settings.build_type !== 'legacy' || settings.source?.branch !== 'main' || settings.source?.path !== '/') {
-    throw new Error('Expected existing Pages branch deployment from main /; no settings changed');
+  if (settings.build_type !== 'workflow') {
+    throw new Error('Expected existing Pages deployment via GitHub Actions; no settings changed');
   }
 }
 
@@ -40,10 +41,10 @@ export async function waitForPublic(snapshot, { fetcher = fetch, pause = delay, 
 export async function manualRefresh({ mode, token, sources = employers, now = new Date(), read = readPublished, refresh = refreshSnapshot, publish = publishSnapshot, pages = pagesRequest, verify = waitForPublic, report = console.log }) {
   if (!['preview', 'publish', 'redeploy'].includes(mode)) throw new Error('Unknown manual refresh mode');
   if (!token) throw new Error('Repository workflow token required');
-  if (mode !== 'preview') assertPagesSource(await pages('', token));
+  if (mode !== 'preview') assertPagesSource(await pages('/pages', token));
   const previous = await read({ token, now: now.getTime() });
   if (mode === 'redeploy') {
-    await pages('/builds', token, { method: 'POST' });
+    await pages('/actions/workflows/pages.yml/dispatches', token, { method: 'POST' });
     report({ mode, buildRequested: true, catalogSha: previous.sha });
     await verify(previous.snapshot);
     return { mode, deployed: true, jobs: previous.snapshot.jobs.length };
@@ -58,9 +59,9 @@ export async function manualRefresh({ mode, token, sources = employers, now = ne
   await verify(previous.snapshot, { attempts: 1 });
   const commit = await publish(candidate, { token, sha: previous.sha });
   report({ ...summary, commit, published: true });
-  // GITHUB_TOKEN commits don't automatically trigger a Pages branch build.
+  // GITHUB_TOKEN commits don't automatically trigger push workflows.
   // Explicitly request it. A failure is visible and the data commit is retained.
-  await pages('/builds', token, { method: 'POST' });
+  await pages('/actions/workflows/pages.yml/dispatches', token, { method: 'POST' });
   report({ ...summary, commit, published: true, buildRequested: true });
   await verify(candidate);
   return { ...summary, commit, published: true, deployed: true };

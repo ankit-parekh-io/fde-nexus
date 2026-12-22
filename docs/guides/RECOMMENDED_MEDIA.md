@@ -2,7 +2,7 @@
 
 A vetted index of lectures, full courses, conference talks, engineering articles and books for learning Forward Deployed Engineering from scratch to principal.
 
-Every link here was checked by hand; videos were confirmed by title against YouTube's oEmbed endpoint, because YouTube returns a normal page even for deleted videos. If you find a dead link, please [open an issue](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/issues/new). New to the field? Start with [START_HERE_ZERO_TO_FDE.md](START_HERE_ZERO_TO_FDE.md) for the order to work through this list.
+Every link here was checked by hand; videos were confirmed by title against YouTube's oEmbed endpoint, because YouTube returns a normal page even for deleted videos. If you find a dead link, please [open an issue](https://github.com/ankit-parekh-io/fde-nexus/issues/new). New to the field? Start with [START_HERE_ZERO_TO_FDE.md](START_HERE_ZERO_TO_FDE.md) for the order to work through this list.
 
 ---
 

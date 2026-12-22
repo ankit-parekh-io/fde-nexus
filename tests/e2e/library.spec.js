@@ -31,6 +31,6 @@ test('library links every field guide on GitHub', async ({ page }) => {
   expect(await guides.count()).toBeGreaterThanOrEqual(10);
   await expect(guides.first()).toContainText('Start here');
   for (const href of await guides.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
-    expect(href).toMatch(/^https:\/\/github\.com\/AnkitParekh007\/forward-deployed-engerring-learning\/blob\/main\/docs\/guides\/[A-Z_]+\.md$/);
+    expect(href).toMatch(/^https:\/\/github\.com\/ankit-parekh-io\/fde-nexus\/blob\/main\/docs\/guides\/[A-Z_]+\.md$/);
   }
 });

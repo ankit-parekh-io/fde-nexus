@@ -66,7 +66,7 @@ Write bullets as **verb + what you built + for whom + measurable change**, and m
 
 ## 3. A Portfolio That Gets Callbacks
 
-The app's [Portfolio projects](https://ankitparekh007.github.io/forward-deployed-engerring-learning/#/labs/projects) (data explorer, messy ingestion, SSO + RBAC, air-gapped bundle, grounded RAG with evals, MCP server, streaming, decomp write-up, incident drill, executive demo) each come with a customer brief and acceptance criteria. Two or three finished and well-presented projects beat ten half-done ones.
+The app's [Portfolio projects](https://ankit-parekh-io.github.io/fde-nexus/#/labs/projects) (data explorer, messy ingestion, SSO + RBAC, air-gapped bundle, grounded RAG with evals, MCP server, streaming, decomp write-up, incident drill, executive demo) each come with a customer brief and acceptance criteria. Two or three finished and well-presented projects beat ten half-done ones.
 
 ### Pick a Balanced Set
 
@@ -144,7 +144,7 @@ Rules: one follow-up after a week, then stop. Never ask someone to refer you bef
 
 ## 5. The Interview Loop: Round by Round
 
-Loops vary by company; see each company's page in the app's [Playbooks](https://ankitparekh007.github.io/forward-deployed-engerring-learning/#/playbooks) for publicly reported formats. Most FDE loops combine some of the rounds below.
+Loops vary by company; see each company's page in the app's [Playbooks](https://ankit-parekh-io.github.io/fde-nexus/#/playbooks) for publicly reported formats. Most FDE loops combine some of the rounds below.
 
 | Round | What they're testing | How to prep | Practice in the app |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ Loops vary by company; see each company's page in the app's [Playbooks](https://
 
 ## 6. Final-Prep Plans
 
-Both plans assume you have already worked through your track in the app. Adjust the weights toward your weakest pillar from the [Skill diagnostic](https://ankitparekh007.github.io/forward-deployed-engerring-learning/#/labs/diagnostic).
+Both plans assume you have already worked through your track in the app. Adjust the weights toward your weakest pillar from the [Skill diagnostic](https://ankit-parekh-io.github.io/fde-nexus/#/labs/diagnostic).
 
 ### 4-Week Plan (Interviews Already Scheduled)
 

@@ -28,13 +28,13 @@ test('primary navigation reaches each section and marks it current', async ({ pa
 test('project support and related repositories are linked', async ({ page }) => {
   await page.goto('#/');
   await expect(page.getByRole('link', { name: 'Star this project on GitHub' })).toHaveAttribute('href',
-    'https://github.com/AnkitParekh007/fde-nexus');
+    'https://github.com/ankit-parekh-io/fde-nexus');
   const hrefs = await page.locator('a').evaluateAll((as) => as.map((a) => a.href));
   for (const url of [
-    'https://github.com/AnkitParekh007/fde-nexus',
-    'https://github.com/AnkitParekh007/contributor-ops',
-    'https://github.com/AnkitParekh007/angular-ai-copilot-starter',
-    'https://github.com/AnkitParekh007/ngx-copilot-platform'
+    'https://github.com/ankit-parekh-io/fde-nexus',
+    'https://github.com/ankit-parekh-io/contributor-ops',
+    'https://github.com/ankit-parekh-io/angular-ai-copilot-starter',
+    'https://github.com/ankit-parekh-io/ngx-copilot-platform'
   ]) expect(hrefs).toContain(url);
 });
 

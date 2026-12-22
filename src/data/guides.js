@@ -1,7 +1,7 @@
 // Long-form field guides in docs/guides/. The site links to the rendered files on GitHub.
 // file → the Markdown filename; topic → the Library topic it deepens (null for cross-cutting guides).
 
-export const GUIDES_BASE = 'https://github.com/AnkitParekh007/forward-deployed-engerring-learning/blob/main/docs/guides/';
+export const GUIDES_BASE = 'https://github.com/ankit-parekh-io/fde-nexus/blob/main/docs/guides/';
 
 export const fieldGuides = [
   { id: 'g-start', file: 'START_HERE_ZERO_TO_FDE.md', topic: null, start: true, title: 'Start here: zero to FDE', summary: 'The full curriculum from no coding experience to interview-ready: phases, time estimates, exit checkpoints and a weekly study rhythm.' },

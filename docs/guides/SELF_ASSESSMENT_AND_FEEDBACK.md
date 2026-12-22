@@ -12,7 +12,7 @@ Use three sources of signal together:
 
 | Source | What it tells you | Where to get it |
 | --- | --- | --- |
-| **Self-assessment** | Where you think you are, against a written rubric | The level rubric below; the app's [Skill diagnostic](https://ankitparekh007.github.io/forward-deployed-engerring-learning/#/labs/diagnostic) |
+| **Self-assessment** | Where you think you are, against a written rubric | The level rubric below; the app's [Skill diagnostic](https://ankit-parekh-io.github.io/fde-nexus/#/labs/diagnostic) |
 | **Artifacts** | Whether you can actually ship | Portfolio projects that meet their acceptance criteria; timed Decomp drill write-ups |
 | **Other people** | What you can't see yourself | Peer reviews, mock interviews, open-source code review, recordings |
 
@@ -261,7 +261,7 @@ A minimal postmortem has:
 | What went well | Detection, communication or recovery that worked |
 | Action items | Specific fixes, each with an owner and a due date |
 
-The app's [Incident drill project](https://ankitparekh007.github.io/forward-deployed-engerring-learning/#/labs/projects) has you write one. Doing it for your own practice failures builds the habit.
+The app's [Incident drill project](https://ankit-parekh-io.github.io/fde-nexus/#/labs/projects) has you write one. Doing it for your own practice failures builds the habit.
 
 ---
 
@@ -296,7 +296,7 @@ You're ready to start a loop when most of these are true. Pair it with [INTERVIE
 
 This guide improves when learners tell us what's confusing, wrong or missing.
 
-- **Open an issue:** [open a learner feedback issue](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/issues/new?title=Learner%20feedback) and describe where you got stuck.
+- **Open an issue:** [open a learner feedback issue](https://github.com/ankit-parekh-io/fde-nexus/issues/new?title=Learner%20feedback) and describe where you got stuck.
 - **Send a fix:** open a pull request following [CONTRIBUTING.md](../../CONTRIBUTING.md). Small corrections (a broken link, an unclear sentence) are very welcome.
 
 Useful feedback is specific: which page or section, what you expected, what happened, and what you were trying to do. Never include interview material covered by an NDA.

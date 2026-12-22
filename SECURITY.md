@@ -10,7 +10,7 @@ Only the latest version on the `main` branch (and the published GitHub Pages sit
 
 Please **do not** open a public issue for security problems.
 
-Report privately using [GitHub private vulnerability reporting](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/security/advisories/new). Include:
+Report privately using [GitHub private vulnerability reporting](https://github.com/ankit-parekh-io/fde-nexus/security/advisories/new). Include:
 
 - what the issue is and where (file, route or URL),
 - how to reproduce it,

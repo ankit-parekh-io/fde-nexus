@@ -15,8 +15,8 @@ By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 | You want to… | Do this |
 | --- | --- |
-| Report something broken | Open a [bug report](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/issues/new?title=Bug%20report) |
-| Suggest content without writing code | Open a [content suggestion](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/issues/new?title=Content%20suggestion) |
+| Report something broken | Open a [bug report](https://github.com/ankit-parekh-io/fde-nexus/issues/new?title=Bug%20report) |
+| Suggest content without writing code | Open a [content suggestion](https://github.com/ankit-parekh-io/fde-nexus/issues/new?title=Content%20suggestion) |
 | Add or fix content yourself | Edit a file in `src/data/` and open a pull request (see below) |
 | Improve the UI or accessibility | Open an issue first for anything bigger than a small fix |
 
@@ -27,8 +27,8 @@ Good first contributions: a missing Library resource for your specialty, a quest
 The site has no runtime dependencies. The linters and test runners are dev dependencies, so install them once.
 
 ```bash
-git clone https://github.com/AnkitParekh007/forward-deployed-engerring-learning.git
-cd forward-deployed-engerring-learning
+git clone https://github.com/ankit-parekh-io/fde-nexus.git
+cd fde-nexus
 npm ci                              # dev tools only: linters, Playwright
 npx playwright install chromium     # once, for the end-to-end tests
 npm start                           # http://localhost:5173

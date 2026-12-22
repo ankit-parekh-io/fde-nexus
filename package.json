@@ -44,11 +44,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AnkitParekh007/fde-nexus.git"
+    "url": "git+https://github.com/ankit-parekh-io/fde-nexus.git"
   },
-  "homepage": "https://ankitparekh007.github.io/fde-nexus/",
+  "homepage": "https://ankit-parekh-io.github.io/fde-nexus/",
   "bugs": {
-    "url": "https://github.com/AnkitParekh007/fde-nexus/issues"
+    "url": "https://github.com/ankit-parekh-io/fde-nexus/issues"
   },
   "keywords": [
     "forward-deployed-engineer",
@@ -62,6 +62,6 @@
     "field-engineering",
     "solutions-architect"
   ],
-  "author": "Ankit Parekh (https://github.com/AnkitParekh007)",
+  "author": "Ankit Parekh (https://github.com/ankit-parekh-io)",
   "license": "MIT"
 }

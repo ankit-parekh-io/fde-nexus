@@ -80,5 +80,5 @@ First public release, built around a guided learning journey.
 - Station reading lists now link to real resources instead of plain text.
 - Emoji icons replaced with accessible SVG icons.
 
-[Unreleased]: https://github.com/AnkitParekh007/forward-deployed-engerring-learning/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/AnkitParekh007/forward-deployed-engerring-learning/releases/tag/v1.0.0
+[Unreleased]: https://github.com/ankit-parekh-io/fde-nexus/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ankit-parekh-io/fde-nexus/releases/tag/v1.0.0

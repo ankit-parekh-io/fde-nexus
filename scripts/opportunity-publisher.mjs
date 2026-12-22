@@ -1,6 +1,6 @@
 import { validateSnapshot } from '../src/lib/opportunity-snapshot.js';
 
-const endpoint = 'https://api.github.com/repos/AnkitParekh007/fde-nexus/contents/src/data/opportunities.json';
+const endpoint = 'https://api.github.com/repos/ankit-parekh-io/fde-nexus/contents/src/data/opportunities.json';
 const maxBytes = 900_000; // Stay below the Contents API inline-content limit.
 const headers = token => ({
   Accept: 'application/vnd.github+json',

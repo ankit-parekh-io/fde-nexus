@@ -9,7 +9,7 @@ A free, open-source field guide to becoming a **Forward Deployed Engineer (FDE)*
 
 It starts from zero with what the job actually is, then walks you along a route of stations tailored to your experience level. Each station tells you what to learn (with vetted resources), where to practice (hands-on labs) and what to build (portfolio projects). It ends with a rehearsed interview loop for the company you're targeting.
 
-**[Open the interactive guide](https://ankitparekh007.github.io/fde-nexus/)** · [Start here: zero to FDE](docs/guides/START_HERE_ZERO_TO_FDE.md) · [Run locally](#run-it-locally).
+**[Open the interactive guide](https://ankit-parekh-io.github.io/fde-nexus/)** · [Start here: zero to FDE](docs/guides/START_HERE_ZERO_TO_FDE.md) · [Run locally](#run-it-locally).
 
 ## What's inside
 
@@ -61,7 +61,7 @@ Interview loop stages, decomp formulas, red flags and sample questions for Palan
 
 ### Opportunity Radar
 
-Discover curated employer job postings at [Opportunity Radar](https://ankitparekh007.github.io/fde-nexus/#/careers).
+Discover curated employer job postings at [Opportunity Radar](https://ankit-parekh-io.github.io/fde-nexus/#/careers).
 Filter by region, requested experience and remote listing, then explore up to two links per batch.
 This is a static catalog, not a live job search or employee referral service. GitHub support is optional.
 
@@ -73,7 +73,7 @@ not the current publication target. Individual postings expire after 14 days.
 
 ### Daily manual refresh (recommended)
 
-Open [Actions → Refresh FDE Opportunities](https://github.com/AnkitParekh007/fde-nexus/actions/workflows/refresh-fde-opportunities.yml)
+Open [Actions → Refresh FDE Opportunities](https://github.com/ankit-parekh-io/fde-nexus/actions/workflows/refresh-fde-opportunities.yml)
 and choose **Run workflow**, branch **main**.
 
 - **preview** (default): collect and validate, with no repository or Pages writes.
@@ -89,8 +89,8 @@ Ubuntu runner, are serialized, and time out after 20 minutes. No external
 scheduler, additional service, or personal access token is needed for this path.
 
 Prerequisites: Actions must be enabled for this repository by the maintainer;
-the built-in workflow token must be allowed Contents and Pages write access;
-and the existing Pages source must be **Deploy from a branch**, **main**, **/(root)**.
+the built-in workflow token must be allowed Contents and Actions write access and Pages read access;
+and the existing Pages source must be **GitHub Actions**.
 Do not bypass branch protection. No Pages settings are changed by the workflow.
 
 If a catalog commit succeeds but deployment fails, inspect the Pages build and
@@ -100,7 +100,7 @@ process. If the built-in token cannot request a Pages build, an authorized
 maintainer can request it explicitly with:
 
 ```bash
-gh api --method POST repos/AnkitParekh007/fde-nexus/pages/builds
+gh workflow run pages.yml -R ankit-parekh-io/fde-nexus --ref main
 ```
 
 Then verify the public catalog against main. No success is reported by the
@@ -153,7 +153,7 @@ are reused.
 No runtime dependencies — plain HTML, CSS and ES modules. Dev dependencies are only for linting and tests.
 
 ```bash
-git clone https://github.com/AnkitParekh007/fde-nexus.git
+git clone https://github.com/ankit-parekh-io/fde-nexus.git
 cd fde-nexus
 npm ci
 npm start            # http://localhost:5173
@@ -174,7 +174,7 @@ The site uses a strict Content Security Policy that allows scripts from the site
 
 ## Contributing
 
-**Learning with the guide?** Tell us what confused you or what's missing with a [Learner feedback issue](https://github.com/AnkitParekh007/fde-nexus/issues/new). That feedback decides what gets improved next.
+**Learning with the guide?** Tell us what confused you or what's missing with a [Learner feedback issue](https://github.com/ankit-parekh-io/fde-nexus/issues/new). That feedback decides what gets improved next.
 
 Contributions are very welcome — especially content from people who do this work. Good places to start:
 
@@ -203,13 +203,13 @@ docs/                 Architecture notes and the field guides (docs/guides/)
 
 ## Related projects
 
-- [Contributor Ops](https://github.com/AnkitParekh007/contributor-ops) — Find open-source issues, prepare pull requests, and turn contributions into portfolio evidence.
-- [Angular AI Copilot Starter](https://github.com/AnkitParekh007/angular-ai-copilot-starter) — Explore streaming chat, RAG source cards, tool calls, action approvals, and mock MCP tools.
-- [ngx-copilot-platform](https://github.com/AnkitParekh007/ngx-copilot-platform) — Explore an Angular copilot SDK, a Next.js RAG backend, and Supabase vector search.
+- [Contributor Ops](https://github.com/ankit-parekh-io/contributor-ops) — Find open-source issues, prepare pull requests, and turn contributions into portfolio evidence.
+- [Angular AI Copilot Starter](https://github.com/ankit-parekh-io/angular-ai-copilot-starter) — Explore streaming chat, RAG source cards, tool calls, action approvals, and mock MCP tools.
+- [ngx-copilot-platform](https://github.com/ankit-parekh-io/ngx-copilot-platform) — Explore an Angular copilot SDK, a Next.js RAG backend, and Supabase vector search.
 
 ## Support
 
-If this guide helped you, [star the repository on GitHub](https://github.com/AnkitParekh007/fde-nexus) or share it with someone preparing for an FDE role.
+If this guide helped you, [star the repository on GitHub](https://github.com/ankit-parekh-io/fde-nexus) or share it with someone preparing for an FDE role.
 
 ## Disclaimer
 

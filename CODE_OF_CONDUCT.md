@@ -22,7 +22,7 @@ We want participation in this project to be a harassment-free experience for eve
 
 ## Reporting
 
-Report concerns privately to the maintainer through [GitHub](https://github.com/AnkitParekh007) or by opening a [private security advisory](https://github.com/AnkitParekh007/forward-deployed-engerring-learning/security/advisories/new) if the matter is sensitive. All reports are reviewed promptly and kept confidential.
+Report concerns privately to the maintainer through [GitHub](https://github.com/ankit-parekh-io) or by opening a [private security advisory](https://github.com/ankit-parekh-io/fde-nexus/security/advisories/new) if the matter is sensitive. All reports are reviewed promptly and kept confidential.
 
 Maintainers may remove, edit or reject comments, commits, issues and other contributions that do not follow this Code of Conduct, and may temporarily or permanently ban contributors for behavior they deem harmful. Enforcement follows the [Contributor Covenant enforcement guidelines](https://www.contributor-covenant.org/version/2/1/code_of_conduct/#enforcement-guidelines).
 
