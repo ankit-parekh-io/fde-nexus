@@ -1,0 +1,17 @@
+{
+  "name": "fde-nexus",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "build": {
+    "command": "mkdir -p dist/docs && cp -R index.html favicon.svg src styles dist/ && cp -R docs/guides dist/docs/ && for dir in assets data public; do if [ -d \"$dir\" ]; then cp -R \"$dir\" dist/ || exit 1; fi; done"
+  },
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "fde-nexus.ankit-parekh.dev",
+      "custom_domain": true
+    }
+  ]
+}

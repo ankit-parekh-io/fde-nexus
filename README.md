@@ -9,7 +9,7 @@ A free, open-source field guide to becoming a **Forward Deployed Engineer (FDE)*
 
 It starts from zero with what the job actually is, then walks you along a route of stations tailored to your experience level. Each station tells you what to learn (with vetted resources), where to practice (hands-on labs) and what to build (portfolio projects). It ends with a rehearsed interview loop for the company you're targeting.
 
-**[Open the interactive guide](https://ankit-parekh-io.github.io/fde-nexus/)** · [Start here: zero to FDE](docs/guides/START_HERE_ZERO_TO_FDE.md) · [Run locally](#run-it-locally).
+**[Open the interactive guide](https://fde-nexus.ankit-parekh.dev/)** · [Start here: zero to FDE](docs/guides/START_HERE_ZERO_TO_FDE.md) · [Run locally](#run-it-locally).
 
 ## What's inside
 
@@ -61,7 +61,7 @@ Interview loop stages, decomp formulas, red flags and sample questions for Palan
 
 ### Opportunity Radar
 
-Discover curated employer job postings at [Opportunity Radar](https://ankit-parekh-io.github.io/fde-nexus/#/careers).
+Discover curated employer job postings at [Opportunity Radar](https://fde-nexus.ankit-parekh.dev/#/careers).
 Filter by region, requested experience and remote listing, then explore up to two links per batch.
 This is a static catalog, not a live job search or employee referral service. GitHub support is optional.
 
